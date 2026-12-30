@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WUNMOWIN — Video Editor Portfolio</title>
+  <meta name="description" content="Wunmowin is the portfolio of an independent video editor: trailers, music videos, brand films and short-form stories cut with rhythm.">
+  <meta name="theme-color" content="#0b0b0b">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/space-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="content.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <noscript>
+    <div class="noscript">This portfolio needs JavaScript to load the projects. Turn it on and reload the page.</div>
+  </noscript>
+
+  <!-- Sticky top strip + header -->
+  <div class="site-top">
+    <div class="topbar" aria-hidden="true">
+      <div class="marquee marquee--top" id="topTicker"></div>
+    </div>
+    <header class="header">
+      <div class="header__inner container">
+        <a class="brand" href="#home" aria-label="WUNMOWIN — back to top">
+          <span class="brand__mark" aria-hidden="true">W/</span>
+          <span class="brand__name" data-brand>WUNMOWIN</span>
+          <span class="brand__reg" aria-hidden="true">®</span>
+        </a>
+
+        <nav class="nav" aria-label="Primary">
+          <a class="nav__link" href="#work" data-nav="work">WORK</a>
+          <a class="nav__link" href="#approach" data-nav="approach">APPROACH</a>
+          <a class="nav__link" href="#about" data-nav="about">ABOUT</a>
+          <a class="nav__link" href="#contact" data-nav="contact">CONTACT</a>
+          <a class="nav__link nav__link--reel" id="navReel" href="#" target="_blank" rel="noopener" hidden>SHOWREEL ↗</a>
+        </nav>
+
+        <div class="header__actions">
+          <a class="header__cta" href="#contact">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>LET'S TALK</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <button class="menu-toggle" id="menuToggle" type="button" aria-controls="mobileMenu" aria-expanded="false" aria-label="Open menu">
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+      <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    </header>
+  </div>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true" inert>
+    <nav class="mobile-menu__nav" aria-label="Mobile">
+      <a href="#work" data-menu-link><span>01</span>WORK</a>
+      <a href="#approach" data-menu-link><span>02</span>APPROACH</a>
+      <a href="#about" data-menu-link><span>03</span>ABOUT</a>
+      <a href="#contact" data-menu-link><span>04</span>CONTACT</a>
+      <a id="menuReel" href="#" target="_blank" rel="noopener" hidden><span>05</span>SHOWREEL ↗</a>
+    </nav>
+    <div class="mobile-menu__foot">
+      <div>
+        <p class="mobile-menu__label">NEW BUSINESS</p>
+        <a class="mobile-menu__email" id="menuEmail" href="mailto:wunmowin@gmail.com">wunmowin@gmail.com</a>
+      </div>
+      <p class="mobile-menu__note" id="menuNote">BOOKING 2026</p>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="home" aria-labelledby="heroTitle">
+      <div class="hero__dots" aria-hidden="true"></div>
+      <div class="hero__plus" aria-hidden="true">+</div>
+
+      <div class="hero__inner container">
+        <div class="hero__copy">
+          <p class="hero__eyebrow" id="heroEyebrow"></p>
+          <h1 class="hero__title" id="heroTitle"></h1>
+
+          <div class="hero__bottom">
+            <p class="hero__intro" id="heroIntro"></p>
+            <div class="hero__actions">
+              <a class="btn btn--dark" id="heroPrimary" href="#work"></a>
+              <a class="btn btn--ghost" id="heroSecondary" href="#contact"></a>
+              <a class="btn btn--ghost" id="heroContact" href="#contact" hidden></a>
+            </div>
+            <ul class="hero__tags" id="heroTags" aria-label="Services"></ul>
+          </div>
+        </div>
+
+        <div class="hero__stage" role="img" aria-label="Showreel cover: a climber on a glitch-collage poster in acid yellow, cobalt blue and white.">
+          <div class="hero__slab" aria-hidden="true"></div>
+
+          <div class="reel">
+            <div class="reel__bar">
+              <span class="reel__dot" aria-hidden="true"></span>
+              <span id="reelFile">REEL_2026.MP4</span>
+              <span class="reel__bar-mid" aria-hidden="true">A/B ROLL</span>
+              <span id="reelTc">TC 00:00:00:00</span>
+            </div>
+            <div class="reel__frame">
+              <img class="reel__img" src="assets/img/hero-reel.webp" width="736" height="981" alt="" fetchpriority="high" decoding="async">
+              <span class="reel__glitch reel__glitch--a" aria-hidden="true"></span>
+              <span class="reel__glitch reel__glitch--b" aria-hidden="true"></span>
+              <span class="reel__scene" id="reelScene">SCENE 04 / TAKE 02</span>
+              <span class="reel__stamp" id="reelStamp">● REC</span>
+            </div>
+            <div class="reel__foot">
+              <span id="reelFootL">RAW → RHYTHM</span>
+              <span class="reel__eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+              <span id="reelFootR">SOUND ON / LIGHTS DOWN</span>
+            </div>
+          </div>
+
+          <div class="hero__sticker" aria-hidden="true">
+            <span id="stickerTop">OPEN FOR</span>
+            <strong id="stickerAccent">BOOKINGS</strong>
+            <small id="stickerNote">2026 SLOTS</small>
+          </div>
+
+          <div class="hero__badge" aria-hidden="true">
+            <span>24</span>
+            <small>FPS</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__foot container">
+        <a class="hero__scroll" href="#work">SCROLL TO VIEW CUTS <span aria-hidden="true">↓</span></a>
+        <span id="heroSeason">PORTFOLIO / 2026</span>
+      </div>
+    </section>
+
+    <!-- GENRE TICKER -->
+    <div class="marquee marquee--dark" id="heroMarquee" aria-hidden="true"></div>
+
+    <!-- WORK -->
+    <section class="work section" id="work" aria-labelledby="workTitle">
+      <div class="container">
+        <div class="section-top" data-reveal>
+          <span class="kicker" id="workKicker"></span>
+          <span class="section-top__note" id="workNote"></span>
+        </div>
+
+        <div class="work__intro">
+          <h2 class="display work__title" id="workTitle" data-reveal></h2>
+          <div class="work__lead-wrap" data-reveal>
+            <span class="work__star" aria-hidden="true">✳</span>
+            <p class="work__lead" id="workLead"></p>
+          </div>
+        </div>
+
+        <div class="work__grid" id="workGrid"></div>
+
+        <div class="work__foot" data-reveal>
+          <p><span class="status-dot status-dot--blue" aria-hidden="true"></span><span id="workFootNote"></span></p>
+          <a class="link-arrow" href="#contact"><span id="workFootCta"></span> <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPROACH -->
+    <section class="approach section" id="approach" aria-labelledby="approachTitle">
+      <div class="container">
+        <div class="section-top section-top--light" data-reveal>
+          <span class="kicker" id="approachKicker"></span>
+          <span class="section-top__note" id="approachNote"></span>
+        </div>
+
+        <div class="approach__head">
+          <h2 class="display approach__title" id="approachTitle" data-reveal></h2>
+          <p class="approach__lead" id="approachLead" data-reveal></p>
+        </div>
+
+        <ol class="steps" id="approachSteps"></ol>
+
+        <figure class="quote" data-reveal>
+          <blockquote id="approachQuote"></blockquote>
+          <figcaption id="approachQuoteLabel"></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about section" id="about" aria-labelledby="aboutTitle">
+      <div class="container about__inner">
+        <div class="about__copy">
+          <div class="section-top section-top--light" data-reveal>
+            <span class="kicker" id="aboutKicker"></span>
+            <span class="section-top__note" id="aboutNote"></span>
+          </div>
+          <h2 class="display about__title" id="aboutTitle" data-reveal></h2>
+          <p class="about__lead" id="aboutLead" data-reveal></p>
+          <div class="about__body" id="aboutBody" data-reveal></div>
+          <div class="about__tools" data-reveal>
+            <h3>TOOLKIT</h3>
+            <ul id="aboutTools"></ul>
+          </div>
+        </div>
+
+        <div class="about__visual" data-reveal>
+          <div class="about__sticker" id="aboutSticker" aria-hidden="true"></div>
+          <div class="board">
+            <span class="board__tape board__tape--tl" aria-hidden="true"></span>
+            <span class="board__tape board__tape--br" aria-hidden="true"></span>
+            <img src="assets/img/about-board.webp" width="736" height="1308" alt="A collage of bright game posters, type specimens and character art." loading="lazy" decoding="async">
+          </div>
+          <p class="about__caption" id="aboutCaption"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact section" id="contact" aria-labelledby="contactTitle">
+      <div class="container">
+        <div class="section-top" data-reveal>
+          <span class="kicker" id="contactKicker"></span>
+          <span class="section-top__note" id="contactNote"></span>
+        </div>
+
+        <div class="contact__grid">
+          <div class="contact__copy" data-reveal>
+            <p class="contact__eyebrow" id="contactEyebrow"></p>
+            <h2 class="display contact__title" id="contactTitle"></h2>
+          </div>
+
+          <div class="contact__card" data-reveal>
+            <p class="contact__body" id="contactBody"></p>
+            <a class="btn btn--dark btn--wide" id="contactCta" href="#"></a>
+            <div class="contact__email-row">
+              <a class="contact__email" id="emailText" href="#"></a>
+              <button class="copy-btn" id="copyEmail" type="button"><span id="copyLabel">COPY EMAIL</span></button>
+            </div>
+            <div class="contact__socials" id="contactSocials"></div>
+            <p class="contact__small" id="contactSmall"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="marquee marquee--lime" id="footerMarquee" aria-hidden="true"></div>
+    <div class="container footer__main">
+      <div class="footer__row">
+        <a class="brand brand--footer" href="#home">
+          <span class="brand__mark" aria-hidden="true">W/</span>
+          <span class="brand__name" data-brand>WUNMOWIN</span>
+        </a>
+        <p class="footer__tag" data-tagline>VIDEO EDITOR / POST-PRODUCTION</p>
+        <a class="footer__top" id="backToTop" href="#home">BACK TO TOP ↑</a>
+      </div>
+      <p class="footer__wordmark" aria-hidden="true" id="footerWordmark"></p>
+      <div class="footer__legal">
+        <span>© <span id="year"></span> <span data-brand></span>. <span id="footerLine"></span></span>
+        <span class="footer__meta" aria-hidden="true">EDIT / RHYTHM / FEELING</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PROJECT CASE STUDY -->
+  <dialog class="case" id="projectDialog" aria-labelledby="caseTitle">
+    <div class="case__panel">
+      <button class="case__close" id="caseClose" type="button" aria-label="Close case study">
+        <span>CLOSE</span><span class="case__close-x" aria-hidden="true">×</span>
+      </button>
+
+      <div class="case__media" id="caseMedia">
+        <img id="caseImage" alt="" width="736" height="414">
+        <span class="case__stamp" id="caseStamp"></span>
+      </div>
+
+      <div class="case__body">
+        <p class="case__kicker" id="caseKicker"></p>
+        <h2 class="case__title" id="caseTitle"></h2>
+        <p class="case__blurb" id="caseBlurb"></p>
+
+        <dl class="case__meta" id="caseMeta"></dl>
+
+        <div class="case__cols">
+          <div class="case__col">
+            <h3>THE BRIEF</h3>
+            <p id="caseBrief"></p>
+            <h3>THE CUT</h3>
+            <ol class="case__steps" id="caseApproach"></ol>
+          </div>
+          <div class="case__col">
+            <h3>DELIVERABLES</h3>
+            <ul class="case__chips" id="caseDeliverables"></ul>
+            <h3>TOOLS</h3>
+            <ul class="case__chips case__chips--tools" id="caseTools"></ul>
+          </div>
+        </div>
+
+        <div class="case__player" id="casePlayer" hidden></div>
+
+        <div class="case__actions">
+          <a class="btn btn--dark" id="caseVideoLink" href="#" target="_blank" rel="noopener" hidden>OPEN VIDEO IN NEW TAB ↗</a>
+          <a class="btn btn--ghost-dark" id="caseContact" href="#">ASK FOR THE FULL REEL ↗</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
